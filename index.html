@@ -135,8 +135,7 @@ nav .nav-tools>button,nav .nav-tools .sound-wrap>button{height:100%}
   nav .nav-links button:nth-child(5),
   nav .nav-links button:nth-child(6){grid-row:3;grid-column:span 3}
   nav .nav-tools{grid-row:3;grid-column:span 6;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
-  nav button{font-size:.72rem;padding:9px 2px;min-width:0}
-}
+  nav button{font-size:.72rem;padding:9px 2px;min-width:0}}
 @media(min-width:701px){nav .nav-links{order:2}nav .nav-tools{order:3}}
 /* Keep the Cards tab heading, search field and result list on one centered axis. */
 #view>.library-panel{display:flex;width:100%;max-width:900px;margin:0 auto;align-items:stretch}
@@ -369,7 +368,7 @@ function buildNavTitle(){const title=document.createElement("div");title.classNa
 function show(k){
  const v=$("view");v.classList.add("fade-out");
  setTimeout(()=>{tab=k;redo=null;const vf=$("ver");if(vf)vf.textContent=t("Moonlit Arcana v","月光塔罗 v")+VERSION;v.textContent="";$("nav").textContent="";
- const nav=$("nav");const title=document.createElement("div");title.className="nav-title";title.textContent=k==="Learn"?t("Tarot Study Hall","塔罗学习室"):"Moonlit Arcana";nav.append(title);
+ const nav=$("nav");const title=document.createElement("div");title.className="nav-title";title.textContent="Moonlit Arcana";nav.append(title);
  const links=document.createElement("div");links.className="nav-links";nav.append(links);
  TABS.forEach(([e,z])=>{const b=document.createElement("button");b.textContent=Z?z:e;if(e==k)b.className="on";b.onclick=()=>show(e);links.append(b)});
  const tools=document.createElement("div");tools.className="nav-tools";nav.append(tools);
@@ -645,7 +644,7 @@ const box=el("div","");box.style.cssText="border:1px solid var(--line);border-ra
 const im=document.createElement("img");im.src=WHEEL;im.alt=t("Tarot correspondence wheel chart","塔罗对照轮图");im.style.cssText="display:block;width:100%;cursor:zoom-in";let zoom=false;
 im.onclick=()=>{zoom=!zoom;im.style.width=zoom?"260%":"100%";im.style.cursor=zoom?"zoom-out":"zoom-in"};box.append(im);
 el("p",t("Tap the chart to zoom, tap again to shrink.","点按图表可放大，再点按可缩小。"),"mute");el("p",t("Extra links used by many readers. Traditions differ, so treat them as aids, not rules.","许多占卜者使用的延伸对应。各传统不尽相同，请当作辅助而非规则。"),"mute");WL.forEach(([ti,l])=>{el("h3",P(ti));l.forEach(x=>el("p",P(x)))})}
-const VERSION="1.9.4";f
+const VERSION="1.9.4";
 const ft=document.createElement("p");ft.className="mute";ft.id="ver";ft.style.cssText="text-align:center;margin-top:28px;font-size:.8rem";ft.textContent=t("Moonlit Arcana v","月光塔罗 v")+VERSION;document.querySelector("main").append(ft);
 const GUIDE=[["Spirits and Boundaries","灵体与界限","Not everything around us can be seen or understood. Some believe that tarot can open the door to energies and spiritual influences beyond our control. Be mindful of what you invite in. Do not approach the cards carelessly, and never use them if you feel vulnerable, disturbed, or spiritually unsettled.","我们周围并非一切都能被看见或理解。有些人相信，塔罗可能打开通往我们无法掌控的能量与灵性影响的大门。请留意你邀请了什么进来。不要轻率地接近这些牌；如果你感到脆弱、不安或灵性上不稳定，切勿使用。"],
 ["Do Not Invite What You Cannot Handle","不要邀请你无法承受的事物","Never ask questions you are not prepared to hear the answer to. Avoid questions concerning death, serious harm, or matters you deeply fear. Once an answer is received, it may stay with you longer than you expect. Remember that tarot is not a substitute for medical, legal, or financial advice.","切勿提出你没有准备好听到答案的问题。避免询问关于死亡、严重伤害，或你深感恐惧之事。答案一旦得到，可能会比你预期的更久地留在你心中。请记住，塔罗无法取代医疗、法律或财务方面的建议。"],
