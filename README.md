@@ -1,4 +1,5 @@
 # Moonlit Arcana
+![Moonlit Arcana Logo](logo.jpg)
 
 A lightweight, bilingual (English & Chinese) tarot web application designed for learning, exploring, and practicing tarot readings.
 
