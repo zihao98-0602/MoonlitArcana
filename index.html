@@ -11,7 +11,13 @@
 :root[data-theme="dark"]{--bg:#0d2524;--card:#153332;--ink:#e6f1ec;--mute:#9dbab3;--accent:#e4b45a;--line:#2d5250;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
-main{max-width:520px;margin:auto;padding:20px 16px 40px}
+main{width:calc(100% - 32px);max-width:1180px;margin:0 auto;padding:clamp(16px,2.5vw,32px) 0 48px}
+#view{min-width:0;opacity:1;transition:opacity .28s ease,transform .28s ease}
+#view.fade-out{opacity:0;transform:translateY(8px)}
+#view.fade-in{animation:viewFade .38s ease both}
+@keyframes viewFade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(min-width:760px){#view{max-width:100%}#view .tarot{padding:clamp(18px,2vw,28px)} #view .wide{max-width:900px}}
+@media(max-width:600px){main{width:calc(100% - 24px)} nav{gap:6px}nav button{font-size:.76rem;padding:9px 3px}}
 h1,h2,h3{line-height:1.2;margin:0 0 8px}
 p{margin:0 0 12px}
 nav{display:flex;gap:8px;margin-bottom:20px}
@@ -40,7 +46,21 @@ nav .on{border-color:var(--accent);color:var(--accent);font-weight:bold}
 @keyframes rise{from{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:.65}to{opacity:0;transform:translate(var(--dx),-190px) scale(2.6)}}
 .ring{position:absolute;left:calc(50% - 40px);bottom:12px;width:80px;height:80px;border-radius:50%;border:2px solid var(--accent);animation:ripple 3s ease-out forwards;pointer-events:none}
 @keyframes ripple{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(3.4)}}
-nav{flex-wrap:wrap}
+nav{flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:24px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+nav button{flex:1 1 auto;min-width:82px;border-radius:9px}
+nav button:nth-child(1),nav button:nth-child(2),nav button:nth-child(3){order:1}
+nav button:nth-child(4),nav button:nth-child(5),nav button:nth-child(6){order:2}
+nav button:nth-child(7){order:3;margin-left:auto}
+nav button:nth-child(8){order:4;min-width:44px}
+.sound-wrap{position:relative;order:4}
+.sound-pop{position:absolute;z-index:20;right:0;top:calc(100% + 9px);width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 10px 30px #0002}
+.sound-pop input{width:100%;padding:0;accent-color:var(--accent)}
+.warning-card{min-height:240px;display:flex;flex-direction:column;justify-content:center}
+.warning-progress{display:flex;gap:5px;margin:14px 0 20px}
+.warning-progress i{height:3px;flex:1;border-radius:9px;background:var(--line)}
+.warning-progress i.active{background:var(--accent)}
+.warning-actions{display:flex;gap:10px;align-items:center}
+.warning-actions button{flex:1;text-align:center}
 .back{aspect-ratio:220/386;width:100%;max-width:220px;margin:0 auto 8px;border-radius:6px;border:3px solid #e0a83a;background:repeating-linear-gradient(45deg,#2b2140,#2b2140 6px,#3b2f5a 6px,#3b2f5a 12px);display:flex;align-items:center;justify-content:center;color:#e0a83a;font-size:1.4rem}
 .cellbtn{background:none;border:0;padding:0;text-align:center;width:100%;font-size:.7rem;color:var(--ink);cursor:pointer}.flipin{animation:flipin .45s ease-out}
 @keyframes flipin{from{transform:rotateY(90deg)}to{transform:none}}
@@ -249,13 +269,19 @@ function desc0(c,rev){const i=deck.indexOf(c);return P(c.ds[rev?1:0])+(rev||(i>=
 U.push([["Reading a spread","解读牌阵"],["A spread gives each card a job. Read the position first, then the card, then how the cards connect.","牌阵为每张牌指定角色。先看位置，再看牌，最后看牌与牌之间的联系。"],[[["Past","过去"],["what led to the situation","导致现状的原因"]],[["Present","现在"],["what is happening now","此刻正在发生的事"]],[["Future","未来"],["a likely direction if nothing changes","若无改变的可能走向"]],[["Advice","建议"],["an action you could take","你可以采取的行动"]],[["Obstacle","阻碍"],["what stands in the way","挡在路上的事物"]]],[["Ask open questions such as “What should I understand about this?”","提出开放式问题，例如“关于这件事我应该了解什么？”"]]]);
 let done=0;try{done=+localStorage.getItem("ap-done")||0}catch(e){}
 let tab="Learn",picks=[],redo=null,quick=false;
-const TABS=[["Learn","学习"],["Cards","牌库"],["Reading","占卜"],["Cleanse","净化"],["Wheel","对照表"],["History","历史"]];
+let sndVol=(()=>{try{return Math.max(0,Math.min(1,Number(localStorage.getItem("ap-vol")??0.7)))}catch(e){return .7}})();
+const TABS=[["Cards","牌库"],["Reading","占卜"],["Cleanse","净化"],["Learn","学习"],["Wheel","对照表"],["History","历史"]];
 function el(tag,text,cls,fn){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;$("view").append(e);return e}
-function show(k){tab=k;redo=null;const vf=$("ver");if(vf)vf.textContent=t("Moonlit Arcana v","月光塔罗 v")+VERSION;$("view").textContent="";$("nav").textContent="";
-TABS.forEach(([e,z])=>{const b=document.createElement("button");b.textContent=Z?z:e;if(e==k)b.className="on";b.onclick=()=>show(e);$("nav").append(b)});
-const lb=document.createElement("button");lb.textContent=Z?"EN":"中文";lb.style.cssText="flex:none;text-align:center";lb.setAttribute("aria-label","Language / 语言");lb.onclick=()=>{const r=redo,y=scrollY;Z^=1;try{localStorage.setItem("ap-lang",Z?"zh":"en")}catch(e){}show(k);if(r){redo=r;quick=true;r();quick=false;scrollTo(0,y)}};$("nav").append(lb);
-const sb=document.createElement("button");sb.textContent=SND?"🔊":"🔇";sb.style.cssText="flex:none;text-align:center";sb.setAttribute("aria-label",t("Sound on/off","声音开/关"));sb.onclick=()=>{SND=!SND;try{localStorage.setItem("ap-snd",SND?"1":"0")}catch(e){}sb.textContent=SND?"🔊":"🔇";if(SND)play("flip",1)};$("nav").append(sb);
-({Learn:home,Cards:library,Reading:reading,Wheel:wheel,History:history,Cleanse:cleanse})[k]();scrollTo(0,0)}
+function show(k){
+ const v=$("view");v.classList.add("fade-out");
+ setTimeout(()=>{tab=k;redo=null;const vf=$("ver");if(vf)vf.textContent=t("Moonlit Arcana v","月光塔罗 v")+VERSION;v.textContent="";$("nav").textContent="";
+ TABS.forEach(([e,z])=>{const b=document.createElement("button");b.textContent=Z?z:e;if(e==k)b.className="on";b.onclick=()=>show(e);$("nav").append(b)});
+ const lb=document.createElement("button");lb.textContent=Z?"EN":"中文";lb.style.cssText="flex:none;text-align:center";lb.setAttribute("aria-label","Language / 语言");lb.onclick=()=>{const r=redo,y=scrollY;Z^=1;try{localStorage.setItem("ap-lang",Z?"zh":"en")}catch(e){}show(k);if(r){redo=r;quick=true;r();quick=false;scrollTo(0,y)}};$("nav").append(lb);
+ const sw=document.createElement("div");sw.className="sound-wrap";const sb=document.createElement("button");sb.textContent=SND?"🔊":"🔇";sb.style.cssText="flex:none;text-align:center;min-width:44px";sb.setAttribute("aria-label",t("Sound volume","声音音量"));
+ const pop=document.createElement("div");pop.className="sound-pop";pop.hidden=true;const label=document.createElement("label");label.textContent=t("Volume","音量");label.style.cssText="display:block;font-size:.85rem;margin-bottom:6px";const slider=document.createElement("input");slider.type="range";slider.min="0";slider.max="1";slider.step="0.01";slider.value=sndVol;slider.setAttribute("aria-label",t("Volume","音量"));slider.oninput=()=>{sndVol=+slider.value;SND=sndVol>0;try{localStorage.setItem("ap-vol",sndVol);localStorage.setItem("ap-snd",SND?"1":"0")}catch(e){}sb.textContent=SND?"🔊":"🔇"};pop.append(label,slider);sb.onclick=()=>{pop.hidden=!pop.hidden};sw.append(sb,pop);$("nav").append(sw);
+ ({Learn:home,Cards:library,Reading:reading,Wheel:wheel,History:history,Cleanse:cleanse})[k]();v.classList.remove("fade-out");v.classList.remove("fade-in");void v.offsetWidth;v.classList.add("fade-in");scrollTo(0,0);
+ },150)
+}
 function home(){el("h1",t("Moonlit Arcana","月光塔罗"));el("p",t(done+" of "+U.length+" units complete","已完成 "+done+" / "+U.length+" 个单元"),"mute");
 U.forEach((u,i)=>{const b=el("button",(i<done?"✓ ":i>done?"🔒 ":"▶ ")+P(u[0]),"wide",()=>lesson(i));b.disabled=i>done});
 el("h3",t("Practice quizzes","练习测验"));el("button",t("Name the card from its picture","看图说出牌名"),"wide",()=>practice(true,mix(deck).slice(0,10),0,0));el("button",t("Match the card to its meaning","配对牌与含义"),"wide",()=>practice(false,mix(deck).slice(0,10),0,0))}
@@ -385,7 +411,7 @@ shuffle:()=>{const d=1.7,f=new Float32Array(SRT*d|0),ts=[];for(let i=0;i<90;i++)
 flip:()=>{const f=new Float32Array(SRT*.28|0);let p=0,y=0;for(let i=0;i<f.length;i++){const x=i/SRT,w=Math.random()*2-1;y+=(w-y)*.35;f[i]=(y-p)*Math.sin(Math.PI*Math.min(1,x/.2))*(x<.2?1:0);p=y}clicks(f,[.2],.02,.9);return norm(f,.6)},
 deal:()=>{const f=new Float32Array(SRT*.12|0);clicks(f,[0],.03,.8);for(let i=0;i<f.length;i++)f[i]+=.5*Math.sin(2*Math.PI*170*i/SRT)*Math.exp(-i/SRT*40);return norm(f,.5)}};
 function play(name,vol,delay){if(!SND)return false;const a=ctx();if(!a)return false;let b=BUFS[name];if(!b){const f=GEN[name]();b=a.createBuffer(1,f.length,SRT);b.getChannelData(0).set(f);BUFS[name]=b}
-const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=vol||1;s.connect(g);g.connect(a.destination);s.start(a.currentTime+(delay||0));return true}
+const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=(vol||1)*sndVol;s.connect(g);g.connect(a.destination);s.start(a.currentTime+(delay||0));return true}
 const warnSound=fn=>setTimeout(()=>{if(SND&&(!AC||AC.state!="running"))fn(t("Sound seems blocked here. Check your volume, or open this page in your browser.","此处的声音似乎被阻止了。请检查音量，或在浏览器中打开此页面。"))},600);
 const ringBell=()=>play("bell",1),ringBowl=()=>play("bowl",1);
 const SH="<div class=\"shuf\"><i></i><i></i><i></i><i></i><i></i></div>";
@@ -418,7 +444,7 @@ function icon(s,sz){const L=LAYS[s.l],pts=L?L[1]:[[0,0]],cols=L?L[0]:1,rows=Math
 pts.forEach((p,i)=>{const x=p[0]*(w+g),y=p[1]*(h+g);r+="<rect x=\""+x+"\" y=\""+y+"\" width=\""+w+"\" height=\""+h+"\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".25\" stroke=\"currentColor\" stroke-width=\"1.5\""+(s.l=="k"&&i==1?" transform=\"rotate(90 "+(x+w/2)+" "+(y+h/2)+")\"":"")+"/>"});
 if(s.l=="f")r+="<path d=\"M"+(W/2-4)+" "+H/2+"h8M"+W/2+" "+(H/2-4)+"v8\" stroke=\"currentColor\" stroke-width=\"2\"/>";
 return"<svg viewBox=\"-2 -2 "+(W+4)+" "+(H+4)+"\" width=\""+sz+"\" height=\""+sz+"\" style=\"flex:none;color:var(--accent)\" aria-hidden=\"true\">"+r+"</svg>"}
-function reading(){el("h2",t("Choose a spread","选择牌阵"));el("p",t("Think of a question, pick a spread, then draw your cards.","先想一个问题，选择牌阵，然后抽牌。"),"mute");el("button",t("Before you read: guidance and boundaries","占卜之前：指引与界限"),"wide",()=>gate(null));
+function reading(){el("h2",t("Choose a spread","选择牌阵"));el("p",t("Think of a question, pick a spread, then draw your cards.","先想一个问题，选择牌阵，然后抽牌。"),"mute");
 let last=0;[...SP].sort((x,y)=>x.p[0].length-y.p[0].length).forEach(s=>{const c=s.p[0].length;if(c!=last){last=c;el("h3",t(c+(c==1?" card":" cards"),c+"张牌"))}const b=document.createElement("button");b.className="wide";b.style.cssText="display:flex;gap:14px;align-items:center";b.onclick=()=>intro(s);
 const ic=document.createElement("span");ic.style.cssText="flex:none;width:60px;display:flex;justify-content:center";ic.innerHTML=icon(s,56);
 const x=document.createElement("div"),h=document.createElement("strong");h.textContent=s.n[Z];h.style.cssText="display:block;font-size:1.08rem";
@@ -515,7 +541,7 @@ const box=el("div","");box.style.cssText="border:1px solid var(--line);border-ra
 const im=document.createElement("img");im.src=WHEEL;im.alt=t("Tarot correspondence wheel chart","塔罗对照轮图");im.style.cssText="display:block;width:100%;cursor:zoom-in";let zoom=false;
 im.onclick=()=>{zoom=!zoom;im.style.width=zoom?"260%":"100%";im.style.cursor=zoom?"zoom-out":"zoom-in"};box.append(im);
 el("p",t("Tap the chart to zoom, tap again to shrink.","点按图表可放大，再点按可缩小。"),"mute");el("p",t("Extra links used by many readers. Traditions differ, so treat them as aids, not rules.","许多占卜者使用的延伸对应。各传统不尽相同，请当作辅助而非规则。"),"mute");WL.forEach(([ti,l])=>{el("h3",P(ti));l.forEach(x=>el("p",P(x)))})}
-const VERSION="1.8.0";
+const VERSION="1.9.0";
 const ft=document.createElement("p");ft.className="mute";ft.id="ver";ft.style.cssText="text-align:center;margin-top:28px;font-size:.8rem";ft.textContent=t("Moonlit Arcana v","月光塔罗 v")+VERSION;document.querySelector("main").append(ft);
 const GUIDE=[["Spirits and Boundaries","灵体与界限","Not everything around us can be seen or understood. Some believe that tarot can open the door to energies and spiritual influences beyond our control. Be mindful of what you invite in. Do not approach the cards carelessly, and never use them if you feel vulnerable, disturbed, or spiritually unsettled.","我们周围并非一切都能被看见或理解。有些人相信，塔罗可能打开通往我们无法掌控的能量与灵性影响的大门。请留意你邀请了什么进来。不要轻率地接近这些牌；如果你感到脆弱、不安或灵性上不稳定，切勿使用。"],
 ["Do Not Invite What You Cannot Handle","不要邀请你无法承受的事物","Never ask questions you are not prepared to hear the answer to. Avoid questions concerning death, serious harm, or matters you deeply fear. Once an answer is received, it may stay with you longer than you expect. Remember that tarot is not a substitute for medical, legal, or financial advice.","切勿提出你没有准备好听到答案的问题。避免询问关于死亡、严重伤害，或你深感恐惧之事。答案一旦得到，可能会比你预期的更久地留在你心中。请记住，塔罗无法取代医疗、法律或财务方面的建议。"],
@@ -526,13 +552,14 @@ const GUIDE=[["Spirits and Boundaries","灵体与界限","Not everything around 
 ["A Final Warning","最后的警告","Approach the cards with respect, clear intentions, and caution. Do not invite anything into your space that you are not prepared to confront. Some doors are better left unopened.","请带着尊重、清晰的意图与谨慎接近这些牌。不要邀请任何你没有准备好面对的事物进入你的空间。有些门，最好不要打开。"],
 ["Signs of Energy Depletion","能量耗损的征兆","Pay close attention to how you feel while handling or reading the cards. If you suddenly experience dizziness, nausea, unusual fatigue, chest tightness, anxiety, panic, or a sense of heaviness, stop the reading immediately. Some spiritual traditions interpret these sensations as a possible sign that your Qi or personal energy has been depleted or disturbed.\n\nDo not attempt to push through the discomfort or draw another card to investigate. Put the deck away, step back, and allow yourself time to recover. Your well-being must always come before a reading.\n\nNever ignore what your body is telling you.","触碰或解读牌时，请密切留意自己的感受。如果你突然出现头晕、恶心、异常疲倦、胸闷、焦虑、恐慌或沉重感，请立即停止占卜。一些灵性传统将这些感觉解读为你的气（Qi）或个人能量可能已被耗损或扰乱的征兆。\n\n不要硬撑着忍受不适，也不要再抽一张牌来探究。请把牌收起来，退后一步，给自己时间恢复。你的健康永远应排在占卜之前。\n\n切勿忽视身体对你的提示。"]];
 function welcome(){redo=null;$("nav").textContent="";$("view").textContent="";scrollTo(0,0);const vf=$("ver");if(vf)vf.textContent=t("Moonlit Arcana v","月光塔罗 v")+VERSION;
-const lb=el("button",Z?"EN":"中文","");lb.style.cssText="width:auto;margin-left:auto;display:block;margin-bottom:12px";lb.onclick=()=>{Z^=1;try{localStorage.setItem("ap-lang",Z?"zh":"en")}catch(e){}welcome()};
-el("h2",t("Read these warnings carefully before touching the cards.","触碰牌之前，请仔细阅读这些警告。"));
-GUIDE.forEach((g,gi)=>{const d=el("div","","tarot"),h=document.createElement("h3");h.textContent=P(g.slice(0,2));d.append(h);const ps=P(g.slice(2)).split("\n\n");
-ps.forEach((x,k)=>{const p=document.createElement("p");p.textContent=x;if(gi==GUIDE.length-1&&k==ps.length-1)p.style.fontWeight="bold";if(k==ps.length-1)p.style.marginBottom="0";d.append(p)})});
-el("button",t("I understand, continue","我明白了，继续"),"wide ok",()=>show("Learn"))}
+ const top=el("div","");top.style.cssText="display:flex;justify-content:flex-end;margin-bottom:10px";const lb=document.createElement("button");lb.textContent=Z?"EN":"中文";lb.onclick=()=>{Z^=1;try{localStorage.setItem("ap-lang",Z?"zh":"en")}catch(e){}welcome()};top.append(lb);
+ el("h2",t("Before you begin","开始之前"));el("p",t("Read each warning carefully. Continue only when you are ready.","请仔细阅读每一项警告。准备好后再继续。"),"mute");
+ let gi=0;const progress=el("div","");progress.className="warning-progress";const card=el("section","");card.className="tarot warning-card";const count=el("p","");count.className="mute";const title=el("h3","");const body=el("div","");const actions=el("div","");actions.className="warning-actions";
+ const back=document.createElement("button"),next=document.createElement("button");back.textContent=t("Back","返回");next.className="ok";back.onclick=()=>{if(gi>0){gi--;paint()}};next.onclick=()=>{if(gi<GUIDE.length-1){gi++;paint()}else show("Learn")};actions.append(back,next);
+ function paint(){count.textContent=(gi+1)+" / "+GUIDE.length;title.textContent=P(GUIDE[gi].slice(0,2));body.textContent=P(GUIDE[gi].slice(2));body.style.whiteSpace="pre-line";back.disabled=gi===0;next.textContent=gi===GUIDE.length-1?t("I understand, continue","我明白了，继续"):t("Next warning","下一项警告");progress.innerHTML=GUIDE.map((_,i)=>'<i class="'+(i<=gi?"active":"")+'"></i>').join("");card.classList.remove("fade-in");void card.offsetWidth;card.classList.add("fade-in")}
+ card.append(count,title,body);$("view").append(progress,actions);paint();card.append(actions);$("view").insertBefore(card,progress.nextSibling);
+}
 welcome();
 </script>
 </body>
 </html>
-
