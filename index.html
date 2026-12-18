@@ -378,7 +378,7 @@ function show(k){
  ({Learn:home,Cards:library,Reading:reading,Wheel:wheel,History:history,Cleanse:cleanse})[k]();v.classList.remove("fade-out");v.classList.remove("fade-in");void v.offsetWidth;v.classList.add("fade-in");scrollTo(0,0);
  },150)
 }
-function home(){el("h1",t("Moonlit Arcana","月光塔罗"));el("p",t(done+" of "+U.length+" units complete","已完成 "+done+" / "+U.length+" 个单元"),"mute");
+function home(){el("h1",t("Tarot Study Hall","塔罗学习室"));el("p",t(done+" of "+U.length+" units complete","已完成 "+done+" / "+U.length+" 个单元"),"mute");
 U.forEach((u,i)=>{const b=el("button",(i<done?"✓ ":i>done?"🔒 ":"▶ ")+P(u[0]),"wide",()=>lesson(i));b.disabled=i>done});
 el("h3",t("Practice quizzes","练习测验"));el("button",t("Name the card from its picture","看图说出牌名"),"wide",()=>practice(true,mix(deck).slice(0,10),0,0));el("button",t("Match the card to its meaning","配对牌与含义"),"wide",()=>practice(false,mix(deck).slice(0,10),0,0))}
 function lessonKeys(i,a){const e=a[0];let k=[];
