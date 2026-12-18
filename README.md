@@ -1,5 +1,5 @@
 # Moonlit Arcana
-![Moonlit Arcana Logo](logo.jpg)
+![Moonlit Arcana Logo](Moonlit Arcana.svg)
 
 A lightweight, bilingual (English & Chinese) tarot web application designed for learning, exploring, and practicing tarot readings.
 
@@ -23,6 +23,13 @@ A lightweight, bilingual (English & Chinese) tarot web application designed for 
 ├── index.html      # Complete application (UI, styles, animations, audio, and logic)
 └── README.md       # Project documentation
 ```
+
+## Color Palette
+
+* Container Background (--bg): #14080a (Obsidian Noir)
+* Page Background & Card Surface (--card): #550000 (Deep Burgundy)
+* Borders & Accents (--accent): #e4b45a (Antique Gold)
+* Readable Text (--ink): #f5ebd9 (Warm Parchment)
 
 ## Deployment
 
