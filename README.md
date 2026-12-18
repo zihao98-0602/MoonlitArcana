@@ -26,10 +26,10 @@ A lightweight, bilingual (English & Chinese) tarot web application designed for 
 
 ## Color Palette
 
-* Container Background (--bg): #14080a (Obsidian Noir)
-* Page Background & Card Surface (--card): #550000 (Deep Burgundy)
-* Borders & Accents (--accent): #e4b45a (Antique Gold)
-* Readable Text (--ink): #f5ebd9 (Warm Parchment)
+* Container Background: #14080a (Obsidian Noir)
+* Page Background & Card Surface: #550000 (Deep Burgundy)
+* Borders & Accents: #e4b45a (Antique Gold)
+* Readable Text: #f5ebd9 (Warm Parchment)
 
 ## Deployment
 
