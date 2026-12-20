@@ -83,6 +83,7 @@ const clean = (v, max) => String(v == null ? "" : v).replace(/\s+/g, " ").trim()
 // Turn the request into the message sent to the AI.
 function buildUserMessage(payload) {
   const zh = payload.lang === "zh";
+  const spreadName = clean(payload.spread, 80) || "Tarot Spread";
   const lines = payload.cards.map((c, i) => {
     const name = clean(c.name, 60);
     const position = clean(c.position, 80) || "Card " + (i + 1);
@@ -91,13 +92,16 @@ function buildUserMessage(payload) {
   });
   const question = clean(payload.question, 500);
   return [
-    "Spread: " + clean(payload.spread, 80),
-    question ? "Question: " + question : "Question: (none given, a general reading)",
-    "Cards:",
+    "Spread Theme / Title: " + spreadName,
+    question ? "Question: " + question : "",
+    "Cards Drawn:",
     ...lines,
     "",
+    `Interpret these cards together specifically through the lens of a "${spreadName}" reading.`,
     zh ? "Write the whole reading in Simplified Chinese." : "Write the whole reading in English.",
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 // Different Workers AI models return the text in different places. Look in each known place.
