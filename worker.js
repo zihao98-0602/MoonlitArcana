@@ -29,10 +29,9 @@
 // ---------------------------------------------------------------------
 // SETTINGS (easy to change)
 // ---------------------------------------------------------------------
-const MODEL = "claude-sonnet-5-5"; // CHANGE: "claude-haiku-5-5" is cheaper and faster
-const MAX_TOKENS = 1000; // CHANGE: longer readings need a bigger number
+const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MAX_TOKENS = 800; // CHANGE: longer readings need a bigger number
 const MAX_CARDS = 15; // refuse absurdly large requests
-const API_URL = "https://api.anthropic.com/v1/messages";
 
 // The instructions the AI follows. CHANGE the wording to change the style of the readings.
 const SYSTEM_PROMPT = `You are a thoughtful tarot reader writing for a tarot study and reflection app.
