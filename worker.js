@@ -36,9 +36,11 @@
 // ---------------------------------------------------------------------
 // CHANGE: any text model from the Workers AI model list. Models differ in quality, Chinese
 // ability and how fast they use up the free daily allowance. Some newer models need a paid plan.
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
-const MAX_TOKENS = 800; // CHANGE: longer readings need a bigger number
-const MAX_CARDS = 15; // refuse absurdly large requests
+const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
+  messages,
+  max_tokens: 650,
+  temperature: 0.7,
+});
 
 // The instructions the AI follows. CHANGE the wording to change the style of the readings.
 const SYSTEM_PROMPT = `You are a thoughtful tarot reader writing for a tarot study and reflection app.
