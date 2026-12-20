@@ -2538,10 +2538,17 @@
         hist = JSON.parse(localStorage.getItem("ap-hist") || "[]");
       } catch (e) {}
       // Saves/updates the current reading (keeps the newest HISTORY_LIMIT).
-      function saveH(s, cards) {
+      function saveH(s, cards, rs) {
         if (curId == null) return;
-        const e = { id: curId, s: s.n[0], c: cards.map((c) => [c.k, c.rev ? 1 : 0]) },
-          i = hist.findIndex((x) => x.id == curId);
+        const prev = hist.find((x) => x.id == curId);
+        const aiCache = (rs && rs.aiCache) || (prev && prev.ai) || {};
+        const e = { 
+          id: curId, 
+          s: s.n[0], 
+          c: cards.map((c) => [c.k, c.rev ? 1 : 0]),
+          ai: aiCache,
+        };
+        const i = hist.findIndex((x) => x.id == curId);
         if (i >= 0) hist[i] = e;
         else hist.unshift(e);
         hist = hist.slice(0, HISTORY_LIMIT);
@@ -2582,7 +2589,12 @@
               return c;
             });
             curId = e.id;
-            render(s, cards, { f: new Set(cards.keys()), o: new Set() });
+            render(s, cards, { 
+              f: new Set(cards.keys()), 
+              o: new Set(),
+              aiCache: e,ai || {},
+              aiCardCount: cards.length,
+            });
           };
           const x = document.createElement("button");
           x.textContent = "✕";
@@ -3279,10 +3291,11 @@
         const deal = dealSound && !quick;
         dealSound = false;
         rs = rs || { f: new Set(), o: new Set() };
+        rs.aiCache = rs.aiCache || {};
         if (deal) cards.forEach((_, i) => play("deal", 0.8, 0.1 + i * 0.25));
         redo = () => render(s, cards, rs);
         $("view").textContent = "";
-        saveH(s, cards);
+        saveH(s, cards, rs);
         el("button", t("Back to spreads", "返回牌阵列表"), "wide", () => show("Reading"));
         el("h2", s.n[Z]).style.textAlign = "center";
         el(
@@ -3476,6 +3489,7 @@
             const reading = await askTarotAI(s, cards);
             rs.aiCache[currentLang] = reading;
             rs.aiCardCount = cards.length;
+            saveH(s, cards, rs);
             aiBox.textContent = reading;
             aiBtn.textContent = t("✓ AI Reading Generated", "✓ AI 解读已生成");
           } catch (err) {
@@ -3750,7 +3764,8 @@
       // WELCOME SCREEN & START-UP
       // ==========================================================================
       // CHANGE: the version number shown in the footer.
-      const VERSION = "2.0.1";
+      const VERSION = "2.0.2";
+
       const ft = document.createElement("p");
       ft.className = "mute";
       ft.id = "ver";
