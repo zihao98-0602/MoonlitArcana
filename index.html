@@ -3095,12 +3095,13 @@
         const tx = document.createElement("div"),
           h = document.createElement("h2"),
           d = document.createElement("div");
+        h.style.margon = "0";
         h.textContent = s.n[Z];
         d.className = "mute";
         d.textContent = s.d[Z];
         tx.append(h, d);
         hd.append(tx);
-        el(
+        const hint = el(
           "p",
           t(
             "Take a breath and think of your question. Then tap the deck to shuffle and draw " +
@@ -3110,6 +3111,7 @@
           ),
           "mute",
         );
+        hint.style.textAlign = "center";
         const table = document.createElement("div");
         table.className = "spread-stage reading-deck-panel";
         table.style.cssText = "display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:330px";
