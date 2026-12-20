@@ -3460,14 +3460,14 @@
         aiBox.className = "tarot";
         aiBox.style.cssText =
           "padding:14px 16px;margin:12px 0;line-height:1.65;white-space:pre-wrap;display:" + (hasCached ? "block" : "none");
-        if (rs.aiText) aiBox.textContent = rs.aiText;
+        if (hasCached) aiBox.textContent = rs.aiCache[langkey];
 
         aiBtn.onclick = async () => {
           const currentLang = Z ? "zh" : "en";
           rs.aiCache = rs.aiCache || {};
 
           if (rs.aiCache[currentLang] && rs.aiCardCount === cards.length) {
-            aibox.style.display = "block";
+            aiBox.style.display = "block";
             aiBox.textContent = rs.aiCache[currentLang];
             aiBtn.disabled = true;
             aiBtn.textContent = t("✓ AI Reading Generated", "✓ AI 解读已生成");
