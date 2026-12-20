@@ -1,9 +1,10 @@
 /* =====================================================================
-   MOONLIT ARCANA  -  Cloudflare Worker (AI spread reading)
+   MOONLIT ARCANA  -  Cloudflare Worker (AI spread reading, Workers AI)
    =====================================================================
    What it does
      The app (Moonlit_Arcana.html) sends the drawn spread here with a POST request.
-     This worker asks the Claude API for a reading and sends back JSON.
+     This worker asks a free Cloudflare Workers AI model for a reading and sends back JSON.
+     No API key is needed: the model is reached through the "AI" binding in wrangler.toml.
 
    What the app sends (POST, JSON)
      { question: "", spread: "Past, Present, Future", lang: "en" | "zh",
@@ -13,22 +14,28 @@
      success:  { reading: "text..." }
      failure:  { error: "message" }      (with a matching HTTP status)
 
-   SETUP (Cloudflare dashboard -> your worker -> Settings -> Variables and Secrets)
-     1. Add a SECRET named ANTHROPIC_API_KEY  (your key from console.anthropic.com).
-        Never put the key in this file or on GitHub.
-     2. Optional: add a plain variable ALLOWED_ORIGIN (e.g. https://yoursite.com) to
-        accept requests only from your own site. If it is missing, any site may call it.
+   SETUP
+     1. wrangler.toml must contain (same folder as this file):
+            name = "moonlitarcana"
+            main = "worker.js"
+            compatibility_date = "2025-01-01"
 
-   FILE NAME
-     Save this as worker.js in your GitHub repo and make wrangler.toml point at it:
-         name = "moonlitarcana"
-         main = "worker.js"
-         compatibility_date = "2025-01-01"
+            [ai]
+            binding = "AI"
+     2. Commit both files to GitHub. Cloudflare redeploys automatically.
+     3. Optional: add a plain variable ALLOWED_ORIGIN (e.g. https://yoursite.com) in
+        Settings -> Variables and Secrets, to accept requests only from your own site.
+
+   FREE LIMIT
+     Workers AI has a free daily allowance. When it runs out the worker answers with an error
+     message (shown in the app's reading box) and works again after the daily reset.
    ===================================================================== */
 
 // ---------------------------------------------------------------------
 // SETTINGS (easy to change)
 // ---------------------------------------------------------------------
+// CHANGE: any text model from the Workers AI model list. Models differ in quality, Chinese
+// ability and how fast they use up the free daily allowance. Some newer models need a paid plan.
 const MODEL = "@cf/meta/llama-3.1-8b-instruct";
 const MAX_TOKENS = 800; // CHANGE: longer readings need a bigger number
 const MAX_CARDS = 15; // refuse absurdly large requests
@@ -41,7 +48,7 @@ Rules:
 - Go through the cards in order. For each one, name the card, its position and whether it is upright or reversed, then explain what it suggests in that position.
 - After the cards, add a short section that shows how the cards connect, and end with one gentle reflection question for the person.
 - If the person gave a question, answer in relation to it. If not, give a general reading.
-- Keep a warm, calm, grounded tone. Do not use headings with # symbols or markdown tables. Plain paragraphs only.
+- Keep a warm, calm, grounded tone. Do not use markdown symbols such as # or *. Plain paragraphs only.
 - Keep it under about 350 words.
 - If the question is about medical, legal, financial or mental health decisions, remind the person that tarot is not a substitute for a professional.`;
 
@@ -95,6 +102,18 @@ function buildUserMessage(payload) {
   ].join("\n");
 }
 
+// Different Workers AI models return the text in different places. Look in each known place.
+function extractText(out) {
+  if (typeof out === "string") return out.trim();
+  if (!out) return "";
+  if (typeof out.response === "string") return out.response.trim();
+  const msg = out.choices && out.choices[0] && out.choices[0].message;
+  const content = msg && msg.content;
+  if (typeof content === "string") return content.trim();
+  if (Array.isArray(content)) return content.map((p) => (p && p.text) || "").join("").trim();
+  return "";
+}
+
 // ---------------------------------------------------------------------
 // MAIN ENTRY POINT
 // ---------------------------------------------------------------------
@@ -117,9 +136,9 @@ export default {
     }
 
     try {
-      // 3. The key must be saved as a secret in the dashboard.
-      if (!env.ANTHROPIC_API_KEY) {
-        return json({ error: "The worker has no ANTHROPIC_API_KEY secret yet." }, 500, cors);
+      // 3. The AI binding must be set up in wrangler.toml.
+      if (!env.AI) {
+        return json({ error: 'The worker has no AI binding. Add [ai] binding = "AI" to wrangler.toml.' }, 500, cors);
       }
 
       // 4. Read and check what the app sent.
@@ -136,37 +155,24 @@ export default {
         return json({ error: "Too many cards (limit " + MAX_CARDS + ")." }, 400, cors);
       }
 
-      // 5. Ask the AI.
-      const aiResponse = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": env.ANTHROPIC_API_KEY,
-          "anthropic-version": "2023-06-01",
-        },
-        body: JSON.stringify({
-          model: MODEL,
+      // 5. Ask the AI model.
+      let output;
+      try {
+        output = await env.AI.run(MODEL, {
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            { role: "user", content: buildUserMessage(payload) },
+          ],
           max_tokens: MAX_TOKENS,
-          system: SYSTEM_PROMPT,
-          messages: [{ role: "user", content: buildUserMessage(payload) }],
-        }),
-      });
-
-      const data = await aiResponse.json().catch(() => ({}));
-
-      if (!aiResponse.ok) {
-        // Pass a short, useful message back to the app instead of failing silently.
-        const detail = (data && data.error && data.error.message) || "status " + aiResponse.status;
-        return json({ error: "AI service error: " + detail }, 502, cors);
+        });
+      } catch (e) {
+        // Most often: the free daily allowance is used up, or the model name is wrong.
+        const why = e && e.message ? e.message : "unknown";
+        return json({ error: "AI model error (free daily limit reached?): " + why }, 502, cors);
       }
 
-      // 6. The reply is a list of content blocks. Join all the text blocks.
-      const reading = (data.content || [])
-        .filter((b) => b.type === "text")
-        .map((b) => b.text)
-        .join("\n")
-        .trim();
-
+      // 6. Pull the text out of the model's reply.
+      const reading = extractText(output);
       if (!reading) {
         return json({ error: "The AI returned an empty reading. Please try again." }, 502, cors);
       }
