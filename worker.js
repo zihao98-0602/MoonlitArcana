@@ -36,8 +36,8 @@
 // ---------------------------------------------------------------------
 // CHANGE: any text model from the Workers AI model list. Models differ in quality, Chinese
 // ability and how fast they use up the free daily allowance. Some newer models need a paid plan.
-const MODEL = "@cf/zai-org/glm-4.7-flash";
-const MAX_TOKENS = 650;
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const MAX_TOKENS = 1200;
 const MAX_CARDS = 12;
 
 // The instructions the AI follows. CHANGE the wording to change the style of the readings.
@@ -164,6 +164,9 @@ export default {
             { role: "user", content: buildUserMessage(payload) },
           ],
           max_tokens: MAX_TOKENS,
+          chat_template_kwargs: {
+            enable_thinking: false,
+          },
         });
       } catch (e) {
         // Most often: the free daily allowance is used up, or the model name is wrong.
