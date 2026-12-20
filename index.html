@@ -3090,18 +3090,17 @@
         el("button", t("Back to spreads", "返回牌阵列表"), "wide", () => show("Reading"));
         const hd = el("div", ""),
           n = s.p[0].length;
-        hd.style.cssText = "display:flex;gap:14px;align-items:center;margin-bottom:8px";
+        hd.style.cssText = "display:flex;justify-content:center;align-items:center;gap:14px;margin:12px 0";
         hd.innerHTML = icon(s, 72);
         const tx = document.createElement("div"),
           h = document.createElement("h2"),
           d = document.createElement("div");
-        h.style.margon = "0";
         h.textContent = s.n[Z];
         d.className = "mute";
         d.textContent = s.d[Z];
         tx.append(h, d);
         hd.append(tx);
-        const hint = el(
+        el(
           "p",
           t(
             "Take a breath and think of your question. Then tap the deck to shuffle and draw " +
@@ -3111,7 +3110,6 @@
           ),
           "mute",
         );
-        hint.style.textAlign = "center";
         const table = document.createElement("div");
         table.className = "spread-stage reading-deck-panel";
         table.style.cssText = "display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:330px";
