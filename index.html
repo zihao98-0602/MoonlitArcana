@@ -797,7 +797,7 @@
           grid-row: 3;
           grid-column: span 6;
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: 1fr 1fr 1fr;
           gap: 6px;
           width: 100%;
         }
@@ -1003,6 +1003,12 @@
       try {
         Z = localStorage.getItem("ap-lang") == "zh" ? 1 : 0;
       } catch (e) {}
+      // THEME: "dark" is the default. Saved as "ap-theme" in localStorage.
+      let theme = "dark";
+      try {
+        theme = localStorage.getItem("ap-theme") == "light" ? "light" : "dark";
+      } catch (e) {}
+      document.documentElement.dataset.theme = theme;
       // t(en, zh) returns the string for the current language. P(pair) does the same for a [en, zh] array.
       // $ is a short alias for document.getElementById.
       document.documentElement.lang = Z ? "zh" : "en";
@@ -1480,6 +1486,19 @@
             } catch (e) {}
             sb.textContent = SND ? "🔊" : "🔇";
           };
+          const tb = document.createElement("button");
+          tb.textContent = theme == "light" ? "🌙" : "☀️"; // shows the mode you will switch TO
+          tb.style.cssText = "flex:none;text-align:center;min-width:44px";
+          tb.setAttribute("aria-label", t("Switch light / dark mode", "切换浅色 / 深色模式"));
+          tb.onclick = () => {
+            theme = theme == "light" ? "dark" : "light";
+            document.documentElement.dataset.theme = theme;
+            try {
+              localStorage.setItem("ap-theme", theme);
+            } catch (e) {}
+            tb.textContent = theme == "light" ? "🌙" : "☀️";
+          };
+          tools.append(tb);
           pop.append(label, slider);
           sb.onclick = () => {
             pop.hidden = !pop.hidden;
@@ -3220,7 +3239,7 @@
 
       // AI READING: sends the drawn cards to a small web service (a Cloudflare Worker) and shows the reply.
       // CHANGE: put your own worker address here.
-      const AI_WORKER_URL = "https://moonlitarcana.zihao02061998.workers.dev/";
+      const AI_WORKER_URL = "https://moonlitarcana.zihao02061998.workers.dev";
 
       async function askTarotAI(s, cards) {
         const payload = {
@@ -3240,10 +3259,19 @@
           body: JSON.stringify(payload),
         });
 
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || t("Unable to get AI reading.", "无法获取 AI 解读。"));
+        // Read the reply as plain text first, so an empty or non-JSON reply gives a useful message.
+        const raw = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(raw);
+        } catch (e) {}
+        if (!res.ok || !data.reading) {
+          throw new Error(
+            data.error || "Server replied " + res.status + (raw ? ": " + raw.slice(0, 200) : " with an empty body"),
+         );
+        }
         return data.reading;
-      }
+        }
 
       // Draws a finished spread: face-down cards (tap to flip), expandable descriptions, "Reveal all",
       // "+1 Draw another card" and "Draw again". rs.f = flipped card indexes, rs.o = opened description indexes.
@@ -3256,12 +3284,11 @@
         $("view").textContent = "";
         saveH(s, cards);
         el("button", t("Back to spreads", "返回牌阵列表"), "wide", () => show("Reading"));
-        el("h2", s.n[Z]);
+        el("h2", s.n[Z]).style.textAlign = "center";
         el(
           "p",
           t("Tap a card to turn it over. Tap its title to read the description.", "点按牌即可翻开。点按标题阅读解读。"),
-          "mute",
-        );
+          "mute").style.textAlign = "center";
         const L = LAYS[s.l],
           grid = el("div", "");
         grid.className = "spread-stage";
