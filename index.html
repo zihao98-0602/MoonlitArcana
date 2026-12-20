@@ -3433,18 +3433,34 @@
         paintRB();
 
         // --- START AI READING BLOCK ---
+        rs.aiCache = rs.aiCache || {};
+        const langkey = Z ? "zh" : "en";
+        const hasCached = rs.aiCache[langkey] && rs.aiCardCount === cards.length
+
         const aiBtn = el("button", "", "wide");
-        aiBtn.textContent = rs.aiText
-          ? t("Regenerate AI Reading", "重新生成 AI 解读")
+        aiBtn.disabled = !!hasCached;
+        aiBtn.textContent = hasCached
+          ? t("✓ AI Reading Generated", "✓ AI 解读已生成")
           : t("✨ Interpret Spread with AI", "✨ 使用 AI 解读牌阵");
 
         const aiBox = el("div", "");
         aiBox.className = "tarot";
         aiBox.style.cssText =
-          "padding:14px 16px;margin:12px 0;line-height:1.65;white-space:pre-wrap;display:" + (rs.aiText ? "block" : "none");
+          "padding:14px 16px;margin:12px 0;line-height:1.65;white-space:pre-wrap;display:" + (hasCached ? "block" : "none");
         if (rs.aiText) aiBox.textContent = rs.aiText;
 
         aiBtn.onclick = async () => {
+          const currentLang = Z ? "zh" : "en";
+          rs.aiCache = rs.aiCache || {};
+
+          if (rs.aiCache[currentLang] && rs.aiCardCount === cards.length) {
+            aibox.style.display = "block";
+            aiBox.textContent = rs.aiCache[currentLang];
+            aiBtn.disabled = true;
+            aiBtn.textContent = t("✓ AI Reading Generated", "✓ AI 解读已生成");
+            return;
+          }
+
           if (!allF()) {
             cards.forEach((_, i) => rs.f.add(i));
             cards.forEach((_, i) => paintCell(i, true));
@@ -3458,12 +3474,12 @@
 
           try {
             const reading = await askTarotAI(s, cards);
-            rs.aiText = reading;
+            rs.aiCache[currentLang] = reading;
+            rs.aiCardCount = cards.length;
             aiBox.textContent = reading;
-            aiBtn.textContent = t("Regenerate AI Reading", "重新生成 AI 解读");
+            aiBtn.textContent = t("✓ AI Reading Generated", "✓ AI 解读已生成");
           } catch (err) {
             aiBox.textContent = err.message;
-          } finally {
             aiBtn.disabled = false;
           }
         };
@@ -3482,7 +3498,7 @@
             nc = left[(Math.random() * left.length) | 0];
           nc.rev = Math.random() < 0.3;
           cards.push(nc);
-          delete rs.aiText;
+          rs.aiCache = {};
           quick = true;
           render(s, cards, rs);
           quick = false;
@@ -3734,7 +3750,7 @@
       // WELCOME SCREEN & START-UP
       // ==========================================================================
       // CHANGE: the version number shown in the footer.
-      const VERSION = "2.0.0";
+      const VERSION = "2.0.1";
       const ft = document.createElement("p");
       ft.className = "mute";
       ft.id = "ver";
