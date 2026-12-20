@@ -36,8 +36,8 @@
 // ---------------------------------------------------------------------
 // CHANGE: any text model from the Workers AI model list. Models differ in quality, Chinese
 // ability and how fast they use up the free daily allowance. Some newer models need a paid plan.
-const MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const MAX_TOKENS = 380;
+const MODEL = "@cf/zai-org/glm-4.7-flash";
+const MAX_TOKENS = 280;
 const MAX_CARDS = 12;
 
 const SYSTEM_PROMPT = `You are an intuitive, experienced tarot reader sitting across the table from a querent, reading their spread aloud in a warm, perceptive, atmospheric voice.
