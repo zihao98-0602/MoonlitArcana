@@ -953,6 +953,51 @@
           transform: scale(1.02);
         }
       }
+
+      /* ADSTERRA PLACEMENTS: separate from the app's frequently redrawn #view. */
+      .ma-ad[hidden] { display: none !important; }
+      .ma-ad {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        min-width: 0;
+        text-align: center;
+      }
+      .ma-ad-label {
+        color: var(--mute);
+        font: 11px/1.3 Georgia, serif;
+        letter-spacing: .08em;
+      }
+      .ma-ad-frame {
+        display: block;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        flex: none;
+        background: transparent;
+      }
+      #ma-ad-top { margin: 0 auto 24px; }
+      #ma-ad-bottom { margin: 32px auto 0; }
+      #ma-ad-native { margin: 28px auto 0; width: 100%; }
+      #container-6d2f64baf6c6d299fb61e54d836da6f6 { width: 100%; min-width: 0; }
+      #ma-app-layout { width: 100%; min-width: 0; }
+      #ma-ad-side { align-self: start; margin-top: 2px; }
+      @media (min-width: 1200px) {
+        #ma-app-layout.ma-with-rail {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 160px;
+          gap: 24px;
+          align-items: start;
+        }
+      }
+      /* The 320px and 300px units may extend into the page's side margins on
+         narrow phones, but are only requested when the full unit fits. */
+      @media (max-width: 600px) {
+        #ma-ad-top { margin-bottom: 20px; }
+        #ma-ad-bottom { margin-top: 24px; }
+      }
     </style>
   </head>
   <body>
@@ -963,10 +1008,161 @@
     <main>
       <!-- Filled in by show() / welcome(): title, tab buttons, language + sound controls. -->
       <nav id="nav"></nav>
-      <!-- Every screen (lessons, cards, readings...) is drawn into this element. -->
-      <div id="view" aria-live="polite"></div>
+      <!-- Ad slots stay outside #view so navigating tabs never refreshes them. -->
+      <section class="ma-ad" id="ma-ad-top" hidden aria-label="Advertisement">
+        <span class="ma-ad-label" data-ma-ad-label>Advertisement</span>
+      </section>
+      <div id="ma-app-layout">
+        <!-- Every screen (lessons, cards, readings...) is drawn into this element. -->
+        <div id="view" aria-live="polite"></div>
+        <aside class="ma-ad" id="ma-ad-side" hidden aria-label="Advertisement">
+          <span class="ma-ad-label" data-ma-ad-label>Advertisement</span>
+        </aside>
+      </div>
+      <section class="ma-ad" id="ma-ad-bottom" hidden aria-label="Advertisement">
+        <span class="ma-ad-label" data-ma-ad-label>Advertisement</span>
+      </section>
+      <section class="ma-ad" id="ma-ad-native" hidden aria-label="Advertisement">
+        <span class="ma-ad-label" data-ma-ad-label>Advertisement</span>
+        <div id="container-6d2f64baf6c6d299fb61e54d836da6f6"></div>
+      </section>
     </main>
 
+
+    <!-- ADSTERRA: run only after the visitor enters the app. No ad refreshes on tabs. -->
+    <script>
+      (() => {
+        "use strict";
+        const units = {
+          skyscraperShort: { key: "227fa4c46edc5b10e6e3d01cae51bc2d", width: 160, height: 300 },
+          skyscraperTall:  { key: "aedb50ca78473114ca0969c7fb73818d", width: 160, height: 600 },
+          rectangle:       { key: "1ae3a378ade2b5809a892757e340fcaf", width: 300, height: 250 },
+          mobile:          { key: "4033a50f16ecddfcd42b194e73ce8ace", width: 320, height: 50 },
+          tablet:          { key: "33d8c960b4938afd218bc0983e26dd19", width: 468, height: 60 },
+          leaderboard:     { key: "e765718a2c2f75bbd86405f15b0ba7f5", width: 728, height: 90 },
+        };
+        const nativeKey = "6d2f64baf6c6d299fb61e54d836da6f6";
+        const $ad = id => document.getElementById(id);
+        const active = new Map();
+        let entered = false;
+        let nativeStarted = false;
+        const width = () => document.documentElement.clientWidth;
+        const label = () => document.documentElement.lang === "zh" ? "广告" : "Advertisement";
+
+        function syncLabels() {
+          document.querySelectorAll("[data-ma-ad-label]").forEach(el => el.textContent = label());
+          document.querySelectorAll(".ma-ad").forEach(el => el.setAttribute("aria-label", label()));
+          active.forEach(state => { if (state.frame) state.frame.title = label(); });
+        }
+
+        // Use one publisher snippet per isolated frame: the global `atOptions`
+        // values cannot collide. Keep the provided IDs, sizes and script URLs.
+        function adDocument(unit) {
+          const end = "</" + "script>";
+          const url = "https://bauval.org/22/" + unit.key;
+          return '<!doctype html><html><head><meta charset="utf-8">' +
+            '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+            '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>' +
+            '</head><body><script>' +
+            'window.addEventListener("error",function(e){if(e.target&&e.target.src===' + JSON.stringify(url) +
+            '){parent.postMessage({type:"moonlit-ad-load-error",key:' + JSON.stringify(unit.key) + '},"*");}},true);' + end +
+            '<script>atOptions = ' + JSON.stringify({ key: unit.key, format: "iframe", height: unit.height, width: unit.width, params: {} }) + ';' + end +
+            '<script data-cfasync="false" src="' + url + '">' + end + '</body></html>';
+        }
+
+        function mount(state) {
+          if (state.frame || state.failed || state.slot.hidden) return;
+          const frame = document.createElement("iframe");
+          frame.className = "ma-ad-frame";
+          frame.title = label();
+          frame.width = state.unit.width;
+          frame.height = state.unit.height;
+          frame.style.width = state.unit.width + "px";
+          frame.style.height = state.unit.height + "px";
+          frame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox");
+          frame.setAttribute("scrolling", "no");
+          frame.srcdoc = adDocument(state.unit);
+          state.frame = frame;
+          state.slot.append(frame);
+        }
+
+        // Slots are picked once per page visit. If the viewport shrinks, hide
+        // an oversized unit rather than clipping it or refreshing impressions.
+        function updateVisibility() {
+          active.forEach(state => {
+            const fits = width() >= state.unit.width && (!state.side || width() >= 1200);
+            state.slot.hidden = state.failed || !fits;
+            if (!state.slot.hidden && !state.lazy) mount(state);
+          });
+          $ad("ma-app-layout").classList.toggle("ma-with-rail", !$ad("ma-ad-side").hidden);
+        }
+
+        function whenNear(slot, callback) {
+          if (!("IntersectionObserver" in window)) { callback(); return; }
+          const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+              observer.disconnect();
+              callback();
+            }
+          }, { rootMargin: "100px 0px" });
+          observer.observe(slot);
+        }
+
+        function register(id, unit, { side = false, lazy = false } = {}) {
+          if (!unit) return;
+          const slot = $ad(id);
+          const state = { slot, unit, side, lazy, frame: null, failed: false };
+          active.set(id, state);
+          slot.hidden = false;
+          slot.style.minHeight = (unit.height + 20) + "px";
+          if (lazy) whenNear(slot, () => { state.lazy = false; mount(state); });
+        }
+
+        function mountNative() {
+          if (nativeStarted) return;
+          nativeStarted = true;
+          const slot = $ad("ma-ad-native");
+          const script = document.createElement("script");
+          script.async = true;
+          script.setAttribute("fetchpriority", "high");
+          script.setAttribute("data-cfasync", "false");
+          script.src = "https://bauval.org/21/" + nativeKey;
+          script.addEventListener("error", () => { slot.hidden = true; }, { once: true });
+          slot.insertBefore(script, $ad("container-" + nativeKey));
+        }
+
+        window.addEventListener("message", event => {
+          if (!event.data || event.data.type !== "moonlit-ad-load-error") return;
+          active.forEach(state => {
+            if (state.frame && event.source === state.frame.contentWindow && event.data.key === state.unit.key) {
+              state.failed = true;
+              state.frame.remove();
+              updateVisibility();
+            }
+          });
+        });
+
+        function activate() {
+          syncLabels();
+          if (entered) return;
+          // No actual ad requests in file:// previews or from localhost.
+          if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+          entered = true;
+          const w = width();
+          const top = w >= 752 ? units.leaderboard : w >= 492 ? units.tablet : w >= 320 ? units.mobile : null;
+          register("ma-ad-top", top);
+          if (w >= 1200) register("ma-ad-side", w >= 1360 && innerHeight >= 800 ? units.skyscraperTall : units.skyscraperShort, { side: true });
+          if (w >= 300) register("ma-ad-bottom", units.rectangle, { lazy: true });
+          const nativeSlot = $ad("ma-ad-native");
+          nativeSlot.hidden = false;
+          whenNear(nativeSlot, mountNative);
+          updateVisibility();
+          window.addEventListener("resize", updateVisibility, { passive: true });
+        }
+
+        window.MoonlitAds = { activate };
+      })();
+    </script>
 
     <!-- ===================================================== CARD DATA (names, meanings, pictures) -->
     <script src="cards-data.js"></script>
@@ -1506,6 +1702,8 @@
           sw.append(sb, pop);
           tools.append(sw);
           ({ Learn: home, Cards: library, Reading: reading, Wheel: wheel, History: historyScreen, Cleanse: cleanse })[k]();
+          // Start ads once after the warning screen is accepted. Ads must never block the tarot UI.
+          try { window.MoonlitAds?.activate(); } catch (error) { console.warn("Ad setup unavailable", error); }
           v.classList.remove("fade-out");
           v.classList.remove("fade-in");
           void v.offsetWidth;
@@ -3766,7 +3964,7 @@
       // WELCOME SCREEN & START-UP
       // ==========================================================================
       // CHANGE: the version number shown in the footer.
-      const VERSION = "2.0.2";
+      const VERSION = "2.0.3";
 
       const ft = document.createElement("p");
       ft.className = "mute";
