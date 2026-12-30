@@ -998,6 +998,509 @@
         #ma-ad-top { margin-bottom: 20px; }
         #ma-ad-bottom { margin-top: 24px; }
       }
+
+      /* CARDS & LEARN: artwork-first collections and responsive study layouts. */
+      #view > .library-panel,
+      #view > .learn-panel,
+      #view > .learn-lesson-panel {
+        width: 100%;
+        max-width: 960px;
+        min-width: 0;
+        margin-inline: auto;
+      }
+      #view > .library-panel > input {
+        margin-top: 10px;
+        margin-bottom: 4px;
+        min-height: 46px;
+      }
+      #view .library-results {
+        margin: 6px 0 0;
+        text-align: center;
+      }
+      #view .library-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 146px), 1fr));
+        gap: clamp(10px, 1.5vw, 16px);
+        width: 100%;
+        max-width: none;
+        margin: 18px auto 0;
+        align-items: stretch;
+      }
+      #view .library-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 16px 11px 15px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--card);
+        text-align: center;
+        transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+      }
+      #view .library-card-art {
+        display: block;
+        width: 100%;
+        max-width: 152px;
+        aspect-ratio: 3 / 5;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 5px;
+        filter: drop-shadow(0 5px 5px #0005);
+      }
+      #view .library-card-name {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        min-height: 2.6em;
+        width: 100%;
+        color: var(--ink);
+        font-size: clamp(.9rem, 1.2vw, 1.05rem);
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+        font-weight: 600;
+      }
+      #view .library-empty { grid-column: 1 / -1; padding: 12px 0; }
+      #view .library-detail-art img {
+        max-width: 265px !important;
+      }
+      /* Lesson dashboard: use the entire study column, not full-width list rows. */
+      #view .learn-panel h1,
+      #view .learn-panel h2,
+      #view .learn-lesson-panel > h2 { text-align: center; }
+      #view .learn-progress {
+        width: 100%;
+        max-width: 600px;
+        margin: 10px auto 26px;
+        text-align: center;
+      }
+      #view .learn-progress p { margin: 0 0 9px; }
+      #view .learn-progress progress {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 8px;
+        border: 0;
+        border-radius: 99px;
+        overflow: hidden;
+        background: var(--line);
+        color: var(--accent);
+        accent-color: var(--accent);
+      }
+      #view .learn-progress progress::-webkit-progress-bar { background: var(--line); }
+      #view .learn-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; }
+      #view .learn-progress progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+      #view .learn-unit-grid,
+      #view .learn-practice-grid,
+      #view .learn-topic-grid,
+      #view .learn-answer-grid {
+        display: grid;
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+      }
+      #view .learn-unit-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 218px), 1fr)); }
+      #view .learn-practice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #view .learn-practice-heading { margin: 32px 0 14px; }
+      #view .learn-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        min-width: 0;
+        min-height: 146px;
+        padding: 18px 14px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--card);
+        text-align: center;
+        overflow-wrap: anywhere;
+        transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+      }
+      #view .learn-tile-unit,
+      #view .learn-tile-meta { color: var(--mute); font-size: .77rem; }
+      #view .learn-tile-title { color: var(--ink); font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+      #view .learn-tile-status { font-size: .8rem; line-height: 1.25; color: var(--mute); }
+      #view .learn-tile[data-state="available"] { border-color: var(--accent); }
+      #view .learn-tile[data-state="available"] .learn-tile-status,
+      #view .learn-tile[data-state="completed"] .learn-tile-status { color: var(--accent); }
+      #view .learn-tile:disabled { opacity: .72; cursor: default; }
+      #view .learn-practice-grid .learn-tile { min-height: 120px; justify-content: center; }
+      #view .learn-lesson-intro {
+        max-width: 740px;
+        margin: 14px auto 24px;
+        padding: 0 8px;
+        font-size: .97rem;
+        line-height: 1.6;
+      }
+      #view .learn-lesson-intro > p { margin-bottom: 10px; text-align: center; }
+      #view .learn-topic-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); }
+      #view .learn-topic {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 0;
+        gap: 10px;
+        padding: clamp(16px, 2vw, 22px);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--card);
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      #view .learn-topic h3 { margin: 0; color: var(--accent); font-size: 1.05rem; }
+      #view .learn-topic-copy { color: var(--ink); font-size: .95rem; line-height: 1.55; }
+      #view .learn-topic-art {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-items: start;
+        gap: 8px;
+        width: 100%;
+        max-width: 138px;
+        margin: 0 auto 4px;
+      }
+      #view .learn-topic-art.is-comparison {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 204px;
+      }
+      #view .learn-topic-art img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 5;
+        object-fit: contain;
+        border-radius: 4px;
+        filter: drop-shadow(0 3px 4px #0005);
+      }
+      #view .learn-lesson-action { display: block; margin: 24px auto 0; width: min(100%, 360px); text-align: center; }
+      /* Practice & unit quiz answer options use a balanced two-column grid. */
+      #view .learn-answer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 16px auto;
+        max-width: 900px;
+      }
+      #view .learn-answer-grid > button {
+        width: 100%;
+        min-width: 0;
+        min-height: 64px;
+        margin: 0;
+        text-align: center;
+        overflow-wrap: anywhere;
+        line-height: 1.4;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        #view .library-card:hover,
+        #view .learn-tile:not(:disabled):hover {
+          border-color: var(--accent);
+          transform: translateY(-2px);
+          box-shadow: 0 6px 18px #0003;
+        }
+      }
+      @media (max-width: 600px) {
+        #view .library-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); }
+        #view .library-card { gap: 8px; padding: 11px 8px 10px; }
+        #view .learn-unit-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+        #view .learn-tile { min-height: 138px; padding: 13px 10px; }
+        #view .learn-practice-grid { gap: 10px; }
+        #view .learn-practice-grid .learn-tile { min-height: 124px; }
+        #view .learn-topic-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+        #view .learn-answer-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #view .library-card, #view .learn-tile { transition: none; transform: none !important; }
+      }
+
+      /* CARD DETAIL: a balanced reference page with centered meaning sections. */
+      #view .card-detail-panel,
+      #view .wheel-panel {
+        width: 100%;
+        max-width: 960px;
+        min-width: 0;
+        margin: 0 auto;
+      }
+      #view .card-detail-panel h2,
+      #view .card-detail-panel h3,
+      #view .wheel-panel h2,
+      #view .wheel-panel h3 { text-align: center; }
+      #view .card-detail-header { text-align: center; margin-bottom: 20px; }
+      #view .card-detail-back {
+        display: block;
+        width: min(100%, 230px);
+        margin: 0 auto 18px;
+        padding: 9px 14px;
+        text-align: center;
+        color: var(--mute);
+        background: transparent;
+      }
+      #view .card-detail-header h2 { margin: 0 0 15px; font-size: clamp(1.45rem, 2.8vw, 2rem); }
+      #view .card-detail-orientation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        max-width: 340px;
+        margin: 0 auto;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      #view .card-detail-orientation > button,
+      #view .card-detail-context-tabs > button {
+        min-width: 0;
+        min-height: 44px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 9px 6px;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      #view .card-detail-orientation > button[aria-pressed="true"],
+      #view .card-detail-context-tabs > button[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: bold;
+      }
+      #view .card-detail-hero {
+        display: grid;
+        grid-template-columns: minmax(205px, .72fr) minmax(0, 1.28fr);
+        gap: clamp(16px, 2.7vw, 32px);
+        align-items: center;
+        padding: clamp(17px, 3vw, 32px);
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        min-width: 0;
+      }
+      #view .card-detail-art-panel { min-width: 0; width: 100%; }
+      #view .card-detail-art-panel .library-detail-art img {
+        max-width: 250px !important;
+        margin: 0 auto !important;
+        filter: drop-shadow(0 6px 11px #0005);
+      }
+      #view .card-detail-summary { min-width: 0; text-align: center; }
+      #view .card-detail-summary h3,
+      #view .card-detail-section > h3 { color: var(--accent); font-size: 1.12rem; margin-bottom: 13px; }
+      #view .card-detail-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px;
+        margin: 0 auto 22px;
+      }
+      #view .card-detail-keywords > span { max-width: 100%; overflow-wrap: anywhere; }
+      #view .card-detail-copy {
+        max-width: 67ch;
+        margin: 0 auto;
+        text-align: center;
+        line-height: 1.7;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+      #view .card-detail-section {
+        width: 100%;
+        min-width: 0;
+        margin: 22px auto 0;
+        padding: clamp(16px, 2.6vw, 26px);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        text-align: center;
+      }
+      #view .card-detail-context-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        max-width: 740px;
+        margin: 0 auto 18px;
+      }
+      #view .card-detail-context-tabs > button { border-color: var(--line); }
+      #view .card-detail-context-text {
+        width: 100%;
+        max-width: 740px;
+        margin: 0 auto;
+        padding: clamp(14px, 2vw, 24px);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg);
+      }
+      #view .card-detail-properties { padding: 0; border: 0; background: transparent; }
+      #view .card-property-grid,
+      #view .card-property-extra {
+        display: grid;
+        gap: 10px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      #view .card-property-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      #view .card-property-extra { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 10px; }
+      #view .card-property-entry {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        min-width: 0;
+        min-height: 86px;
+        padding: 13px 10px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--card);
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      #view .card-property-value { font-size: 1.05rem; line-height: 1.3; color: var(--ink); }
+      #view .card-detail-note { max-width: 700px; margin: 12px auto 0; text-align: center; }
+      #view .card-detail-actions { margin: 26px auto 0; text-align: center; }
+      #view .card-detail-action {
+        display: block;
+        width: min(100%, 340px);
+        margin: 0 auto;
+        border-color: var(--accent);
+        text-align: center;
+        color: var(--accent);
+      }
+      #view .card-detail-picks { display: grid; gap: 8px; max-width: 740px; margin: 0 auto 16px; padding: 0; list-style: none; }
+      #view .card-detail-picks > li { padding: 11px; border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+      /* WHEEL: preserve all correspondences and arrange them in compact reference groups. */
+      #view .wheel-panel { text-align: center; }
+      #view .wheel-chart-box {
+        width: 100%;
+        max-width: 840px;
+        max-height: 70vh;
+        overflow: auto;
+        margin: 15px auto 6px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+      }
+      #view .wheel-chart-image {
+        display: block;
+        width: 100%;
+        max-height: 69vh;
+        height: auto;
+        object-fit: contain;
+        cursor: zoom-in;
+      }
+      #view .wheel-chart-box.is-zoomed .wheel-chart-image { width: 260%; max-width: none; max-height: none; cursor: zoom-out; }
+      #view .wheel-note { max-width: 700px; margin: 7px auto; text-align: center; }
+      #view .wheel-section { margin-top: 30px; }
+      #view .wheel-section > h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: 14px; }
+      #view .wheel-element-grid,
+      #view .wheel-reference-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+        align-items: stretch;
+      }
+      #view .wheel-element-card,
+      #view .wheel-reference-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: clamp(14px, 2vw, 22px);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+      #view .wheel-element-card h3,
+      #view .wheel-reference-card h3 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--accent);
+        font-size: 1.08rem;
+        line-height: 1.35;
+        margin: 0 0 15px;
+      }
+      #view .wheel-element-dot {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--element-color, var(--accent));
+        border: 1px solid var(--accent);
+      }
+      #view .wheel-fact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 0 0 18px;
+      }
+      #view .wheel-fact {
+        min-width: 0;
+        margin: 0;
+        padding: 9px 6px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      #view .wheel-fact dt { color: var(--mute); font-size: .75rem; margin-bottom: 3px; }
+      #view .wheel-fact dd { margin: 0; font-size: .92rem; line-height: 1.35; }
+      #view .wheel-subheading { display: block; color: var(--accent); font-size: .86rem; font-weight: 600; margin: 0 0 8px; }
+      #view .wheel-sign-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 16px; }
+      #view .wheel-sign {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        min-width: 0;
+        padding: 10px 5px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        font-size: .84rem;
+        line-height: 1.35;
+      }
+      #view .wheel-sign strong { color: var(--ink); }
+      #view .wheel-sign .mute { font-size: .73rem; }
+      #view .wheel-traits { margin-top: auto; text-align: center; }
+      #view .wheel-traits p { margin: 0; font-size: .91rem; line-height: 1.55; }
+      #view .wheel-trait-group + .wheel-trait-group { margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--line); }
+      #view .wheel-reference-layout { display: grid; gap: 14px; }
+      #view .wheel-reference-items {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      #view .wheel-reference-items.is-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #view .wheel-reference-items > li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 52px;
+        margin: 0;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--bg);
+        text-align: center;
+        font-size: .88rem;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 760px) {
+        #view .card-detail-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+        #view .card-detail-summary { max-width: 640px; margin-inline: auto; }
+        #view .card-detail-context-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #view .card-property-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #view .wheel-element-grid, #view .wheel-reference-pair { grid-template-columns: minmax(0, 1fr); }
+        #view .wheel-reference-items.is-wide { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 360px) {
+        #view .wheel-sign-grid { grid-template-columns: minmax(0, 1fr); }
+        #view .wheel-reference-items { grid-template-columns: minmax(0, 1fr); }
+      }
     </style>
   </head>
   <body>
@@ -1717,19 +2220,64 @@
       // home() = unit list. Done units show a tick, the next unit is open, the rest are locked.
       // CHANGE: slice(0, 10) = how many practice questions are asked.
       function home() {
-        el("h1", t("Tarot Study Hall", "塔罗学习室"));
-        el("p", t(done + " of " + U.length + " units complete", "已完成 " + done + " / " + U.length + " 个单元"), "mute");
+        const panel = el("div", "", "learn-panel");
+        const h = document.createElement("h1");
+        h.textContent = t("Tarot Study Hall", "塔罗学习室");
+        panel.append(h);
+        const progress = document.createElement("div");
+        progress.className = "learn-progress";
+        const complete = Math.max(0, Math.min(done, U.length));
+        const summary = document.createElement("p");
+        summary.className = "mute";
+        summary.textContent = t(complete + " of " + U.length + " units complete", "已完成 " + complete + " / " + U.length + " 个单元");
+        const bar = document.createElement("progress");
+        bar.max = U.length;
+        bar.value = complete;
+        bar.setAttribute("aria-label", summary.textContent);
+        progress.append(summary, bar);
+        panel.append(progress);
+
+        const units = document.createElement("div");
+        units.className = "learn-unit-grid";
+        const span = (text, cls) => {
+          const s = document.createElement("span");
+          s.className = cls;
+          s.textContent = text;
+          return s;
+        };
         U.forEach((u, i) => {
-          const b = el("button", (i < done ? "✓ " : i > done ? "🔒 " : "▶ ") + P(u[0]), "wide", () => lesson(i));
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "learn-tile";
+          b.dataset.state = i < done ? "completed" : i > done ? "locked" : "available";
           b.disabled = i > done;
+          b.append(
+            span(t("Unit " + (i + 1), "单元 " + (i + 1)), "learn-tile-unit"),
+            span(P(u[0]), "learn-tile-title"),
+            span(i < done ? t("✓ Completed", "✓ 已完成") : i > done ? t("🔒 Locked", "🔒 未解锁") : t("Start lesson →", "开始学习 →"), "learn-tile-status")
+          );
+          b.onclick = () => lesson(i);
+          units.append(b);
         });
-        el("h3", t("Practice quizzes", "练习测验"));
-        el("button", t("Name the card from its picture", "看图说出牌名"), "wide", () =>
-          practice(true, mix(deck).slice(0, 10), 0, 0),
-        );
-        el("button", t("Match the card to its meaning", "配对牌与含义"), "wide", () =>
-          practice(false, mix(deck).slice(0, 10), 0, 0),
-        );
+        panel.append(units);
+
+        const title = document.createElement("h2");
+        title.className = "learn-practice-heading";
+        title.textContent = t("Practice quizzes", "练习测验");
+        const practiceGrid = document.createElement("div");
+        practiceGrid.className = "learn-practice-grid";
+        [
+          [true, t("Name the card from its picture", "看图说出牌名")],
+          [false, t("Match the card to its meaning", "配对牌与含义")],
+        ].forEach(([pic, text]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "learn-tile";
+          b.append(span(text, "learn-tile-title"), span(t("10 questions", "10 道题"), "learn-tile-meta"));
+          b.onclick = () => practice(pic, mix(deck).slice(0, 10), 0, 0);
+          practiceGrid.append(b);
+        });
+        panel.append(title, practiceGrid);
       }
       // Decides which card pictures appear for lesson number i (hard-coded by unit index).
       function lessonKeys(i, a) {
@@ -1747,32 +2295,52 @@
         $("view").textContent = "";
         scrollTo(0, 0);
         const [ti, intro, items, deep] = U[i];
-        el("h2", P(ti));
-        el("p", P(intro));
-        deep.forEach((p) => el("p", P(p)));
+        const panel = el("div", "", "learn-lesson-panel");
+        const heading = document.createElement("h2");
+        heading.textContent = P(ti);
+        panel.append(heading);
+        const overview = document.createElement("div");
+        overview.className = "learn-lesson-intro";
+        [intro, ...deep].forEach(text => {
+          const p = document.createElement("p");
+          p.textContent = P(text);
+          overview.append(p);
+        });
+        panel.append(overview);
+        const grid = document.createElement("div");
+        grid.className = "learn-topic-grid";
         items.forEach(([a, b]) => {
-          const d = el("div", "", "tarot"),
-            h = document.createElement("h3"),
-            p = document.createElement("div"),
-            ks = lessonKeys(i, a);
+          const d = document.createElement("article");
+          d.className = "learn-topic";
+          const h = document.createElement("h3");
           h.textContent = P(a);
+          const p = document.createElement("div");
+          p.className = "learn-topic-copy";
           p.textContent = P(b);
+          const ks = lessonKeys(i, a);
           if (ks.length) {
             const r = document.createElement("div");
-            r.style.cssText = "display:flex;gap:6px;margin-bottom:8px";
-            ks.forEach((k) => {
+            r.className = "learn-topic-art" + (ks.length > 1 ? " is-comparison" : "");
+            ks.forEach(k => {
               const im = document.createElement("img");
               im.src = IMG[k];
-              im.alt = k;
-              im.style.cssText =
-                "width:" + (ks.length == 1 ? "84px" : "calc(25% - 5px)") + ";max-width:84px;border-radius:4px";
+              im.alt = nm(deck.find(c => c.k === k) || { n: [k, k] });
+              im.loading = "lazy";
+              im.decoding = "async";
               r.append(im);
             });
             d.append(r);
           }
           d.append(h, p);
+          grid.append(d);
         });
-        el("button", t("Start quiz", "开始测验"), "wide", () => quiz(i, mix(items).slice(0, 10), 0, 0));
+        panel.append(grid);
+        const start = document.createElement("button");
+        start.type = "button";
+        start.className = "learn-lesson-action";
+        start.textContent = t("Start quiz", "开始测验");
+        start.onclick = () => quiz(i, mix(items).slice(0, 10), 0, 0);
+        panel.append(start);
       }
       // Multiple-choice quiz over a unit. need = pass mark: 80% (change the 0.8). Passing the newest unit unlocks the next.
       function quiz(i, qs, n, score) {
@@ -1821,6 +2389,7 @@
         el("div", P(q), "tarot");
         let picked = false;
         const opts = mix([ans, ...mix(U[i][2].map((x) => x[1]).filter((x) => x != ans)).slice(0, 3)]);
+        const answers = el("div", "", "learn-answer-grid");
         const bs = opts.map((o) =>
           el("button", P(o), "wide", (e) => {
             if (picked) return;
@@ -1834,6 +2403,7 @@
             el("button", t("Next", "下一题"), "wide", () => quiz(i, qs, n + 1, score + right));
           }),
         );
+        answers.append(...bs);
       }
       // Free practice. pic=true: name the card from its picture. pic=false: match a card to its meaning.
       function practice(pic, qs, n, score) {
@@ -1855,6 +2425,7 @@
           im.style.cssText = "display:block;width:200px;height:310px;object-fit:cover;object-position:top;margin:0 auto 12px";
         } else el("div", nm(c), "tarot");
         let picked = false;
+        const answers = el("div", "", "learn-answer-grid");
         const bs = mix([c, ...mix(deck.filter((x) => x != c && (pic || x.th[0] != c.th[0]))).slice(0, 3)]).map((o) =>
           el("button", f(o), "wide", (e) => {
             if (picked) return;
@@ -1867,42 +2438,62 @@
             el("button", t("Next", "下一题"), "wide", () => practice(pic, qs, n + 1, score + right));
           }),
         );
+        answers.append(...bs);
       }
       // ==========================================================================
       // CARDS TAB: library & card detail
       // ==========================================================================
       // Searchable list of all 78 cards (matches English or Chinese names).
       function library() {
-        const panel = el("div", "");
-        panel.className = "library-panel";
+        const panel = el("div", "", "library-panel");
         const heading = document.createElement("h2");
         heading.textContent = t("All 78 cards", "全部78张牌");
         panel.append(heading);
         const s = document.createElement("input");
+        s.type = "search";
         s.className = "wide";
         s.placeholder = t("Search, e.g. cups or death", "搜索，例如 圣杯 或 死神");
         s.setAttribute("aria-label", t("Search cards", "搜索牌"));
         panel.append(s);
+        const results = document.createElement("p");
+        results.className = "mute library-results";
+        results.setAttribute("aria-live", "polite");
+        results.hidden = true;
+        panel.append(results);
         const list = document.createElement("div");
         list.className = "library-list";
         panel.append(list);
         const draw = () => {
           list.textContent = "";
-          const q = s.value.toLowerCase();
-          deck
-            .filter((c) => (nm(c) + c.k).toLowerCase().includes(q))
-            .forEach((c) => {
-              const b = document.createElement("button");
-              b.className = "wide";
-              const im = document.createElement("img");
-              im.src = IMG[c.k];
-              im.alt = "";
-              im.style.cssText = "width:60px;border-radius:5px;flex:none";
-              b.style.cssText = "display:flex;align-items:center;gap:14px;padding:8px 12px;font-size:1.05rem;text-align:left";
-              b.append(im, nm(c));
-              b.onclick = () => detail(c, false, 0);
-              list.append(b);
-            });
+          const q = s.value.trim().toLowerCase();
+          // Match both languages regardless of the currently selected interface language.
+          const found = deck.filter(c => (c.n.join(" ") + " " + c.k).toLowerCase().includes(q));
+          results.hidden = !q;
+          results.textContent = t(found.length + (found.length === 1 ? " card found" : " cards found"), "找到 " + found.length + " 张牌");
+          if (!found.length) {
+            const empty = document.createElement("p");
+            empty.className = "mute library-empty";
+            empty.textContent = t("No matching cards. Try a different name or suit.", "没有找到对应的牌卡，请尝试其他名称或牌组。");
+            list.append(empty);
+            return;
+          }
+          found.forEach(c => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "library-card";
+            const im = document.createElement("img");
+            im.className = "library-card-art";
+            im.src = IMG[c.k];
+            im.alt = ""; // The visible name labels the button; avoid duplicate screen-reader text.
+            im.loading = "lazy";
+            im.decoding = "async";
+            const name = document.createElement("span");
+            name.className = "library-card-name";
+            name.textContent = nm(c);
+            b.append(im, name);
+            b.onclick = () => detail(c, false, 0);
+            list.append(b);
+          });
         };
         s.oninput = draw;
         draw();
@@ -2172,97 +2763,114 @@
       // CARD PAGE: picture, upright/reversed toggle, keyword chips, general meaning, area meaning, properties,
       // and "+ Add to my reading". c = card, rev = reversed?, a = selected area index.
       function detail(c, rev, a) {
-        const n = nm(c),
-          again = (r, x) => detail(c, r, x);
+        const n = nm(c), again = (r, x) => detail(c, r, x);
         redo = () => detail(c, rev, a);
         $("view").textContent = "";
         scrollTo(0, 0);
-        el("button", t("Back to all cards", "返回全部牌"), "wide", () => show("Cards"));
-        el("h2", n + (rev ? t(" (reversed)", "（逆位）") : ""));
-        const tg = el("div", "");
-        tg.style.cssText = "display:flex;gap:8px;margin-bottom:12px";
-        [
-          [false, t("↑ Upright", "↑ 正位")],
-          [true, t("↓ Reversed", "↓ 逆位")],
-        ].forEach(([r, l]) => {
-          const b = document.createElement("button");
-          b.textContent = l;
-          b.style.flex = "1";
-          if (r == rev) b.className = "ok";
-          b.onclick = () => again(r, a);
-          tg.append(b);
+        const panel = el("div", "", "card-detail-panel");
+        const make = (tag, cls, text) => {
+          const e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text !== undefined) e.textContent = text;
+          return e;
+        };
+        const button = (cls, text, fn) => {
+          const b = make("button", cls, text);
+          b.type = "button";
+          b.onclick = fn;
+          return b;
+        };
+
+        const header = make("header", "card-detail-header");
+        header.append(
+          button("card-detail-back", t("← Back to all cards", "← 返回全部牌"), () => show("Cards")),
+          make("h2", "", n + (rev ? t(" (reversed)", "（逆位）") : ""))
+        );
+        const orientation = make("div", "card-detail-orientation");
+        orientation.setAttribute("role", "group");
+        orientation.setAttribute("aria-label", t("Card orientation", "牌位"));
+        [[false, t("↑ Upright", "↑ 正位")], [true, t("↓ Reversed", "↓ 逆位")]].forEach(([r, text]) => {
+          const b = button("", text, () => again(r, a));
+          b.setAttribute("aria-pressed", String(r === rev));
+          orientation.append(b);
         });
-        $("view").append(art(c, rev));
-        const ch = el("div", "");
-        ch.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px";
+        header.append(orientation);
+        panel.append(header);
+
+        const hero = make("div", "card-detail-hero");
+        const artPanel = make("div", "card-detail-art-panel");
+        const cardArt = art(c, rev);
+        cardArt.className = "library-detail-art";
+        artPanel.append(cardArt);
+        const summary = make("section", "card-detail-summary");
+        const keywords = make("div", "card-detail-keywords");
         (rev
           ? [t("Blocked", "受阻"), t("Delayed", "延迟"), t("Overdone", "过度")]
           : c.th[Z].split(Z ? /、|，|和|与|或/ : /, | and | or /)
-        ).forEach((k) => chip(ch, k.replace(/^a /, "")));
-        el("h3", t("General meaning", "整体含义"));
-        el("p", desc(c, rev));
-        el("h3", t("Meaning in context", "情境解读"));
-        const ar = el("div", "");
-        ar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px";
-        AREAS.forEach((r, i) => {
-          const b = document.createElement("button");
-          b.textContent = P(r[0]);
-          if (i == a) b.className = "ok";
-          b.onclick = () => {
-            const y = scrollY;
-            again(rev, i);
-            scrollTo(0, y);
-          };
-          ar.append(b);
+        ).filter(k => k.trim()).forEach(k => chip(keywords, k.trim().replace(/^a /, "")));
+        summary.append(keywords, make("h3", "", t("General meaning", "整体含义")), make("p", "card-detail-copy", desc(c, rev)));
+        hero.append(artPanel, summary);
+        panel.append(hero);
+
+        const context = make("section", "card-detail-section");
+        context.append(make("h3", "", t("Meaning in context", "情境解读")));
+        const tabs = make("div", "card-detail-context-tabs");
+        tabs.setAttribute("role", "group");
+        tabs.setAttribute("aria-label", t("Select a context", "选择情境"));
+        const contextText = make("div", "card-detail-context-text");
+        contextText.setAttribute("aria-live", "polite");
+        const meaning = make("p", "card-detail-copy", areaText(c, rev, a));
+        contextText.append(meaning);
+        const contextButtons = AREAS.map((r, i) => {
+          const b = button("", P(r[0]), () => {
+            a = i;
+            redo = () => detail(c, rev, a);
+            contextButtons.forEach((tab, idx) => tab.setAttribute("aria-pressed", String(idx === a)));
+            meaning.textContent = areaText(c, rev, a);
+          });
+          b.setAttribute("aria-pressed", String(i === a));
+          tabs.append(b);
+          return b;
         });
-        el("div", areaText(c, rev, a), "tarot");
+        context.append(tabs, contextText);
+        panel.append(context);
+
+        const properties = make("section", "card-detail-section card-detail-properties");
+        properties.append(make("h3", "", t("Card properties", "牌的属性")));
         const [T, R] = props(c);
-        el("h3", t("Card properties", "牌的属性"));
-        const g = el("div", "");
-        g.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px";
-        T.forEach(([l, v]) => {
-          const d = document.createElement("div");
-          d.style.cssText = "border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)";
-          const a1 = document.createElement("div");
-          a1.className = "mute";
-          a1.textContent = P(l);
-          const b1 = document.createElement("div");
-          b1.style.fontSize = "1.2rem";
-          b1.textContent = P(v);
-          d.append(a1, b1);
-          g.append(d);
-        });
-        R.forEach(([l, v]) => {
-          const d = el("div", "");
-          d.style.cssText =
-            "border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--card)";
-          const a1 = document.createElement("div");
-          a1.className = "mute";
-          a1.textContent = P(l);
-          const b1 = document.createElement("div");
-          b1.style.fontSize = "1.1rem";
-          b1.textContent = P(v);
-          d.append(a1, b1);
-        });
-        el(
-          "p",
-          t(
-            "Yes / No and astrology follow common Golden Dawn-style conventions; other decks differ.",
-            "是 / 否与占星对应遵循常见的黄金黎明体系，其他牌组可能不同。",
-          ),
-          "mute",
-        );
-        el("button", t("+ Add to my reading", "+ 加入我的占卜"), "wide", () => {
+        function propertyGrid(entries, cls) {
+          const grid = make("div", cls);
+          entries.forEach(([l, v]) => {
+            const d = make("div", "card-property-entry");
+            d.append(make("span", "mute", P(l)), make("span", "card-property-value", P(v)));
+            grid.append(d);
+          });
+          return grid;
+        }
+        properties.append(propertyGrid(T, "card-property-grid"));
+        if (R.length) properties.append(propertyGrid(R, "card-property-extra"));
+        properties.append(make("p", "mute card-detail-note", t(
+          "Yes / No and astrology follow common Golden Dawn-style conventions; other decks differ.",
+          "是 / 否与占星对应遵循常见的黄金黎明体系，其他牌组可能不同。"
+        )));
+        panel.append(properties);
+
+        const actions = make("div", "card-detail-actions");
+        actions.append(button("card-detail-action", t("+ Add to my reading", "+ 加入我的占卜"), () => {
           picks.push(n + (rev ? t(" (reversed)", "（逆位）") : "") + ": " + c.th[Z]);
           again(rev, a);
-        });
+        }));
+        panel.append(actions);
         if (picks.length) {
-          el("h3", t("My reading", "我的占卜"));
-          picks.forEach((p) => el("p", p));
-          el("button", t("Clear reading", "清除占卜"), "wide", () => {
+          const reading = make("section", "card-detail-section");
+          reading.append(make("h3", "", t("My reading", "我的占卜")));
+          const list = make("ul", "card-detail-picks");
+          picks.forEach(p => list.append(make("li", "", p)));
+          reading.append(list, button("card-detail-action", t("Clear reading", "清除占卜"), () => {
             picks = [];
             again(rev, a);
-          });
+          }));
+          panel.append(reading);
         }
       }
       // ==========================================================================
@@ -3931,40 +4539,116 @@
       );
       // Wheel tab: zoomable chart image (WHEEL, defined in cards-data.js) plus the text tables. Zoom is 260% (change in the onclick).
       function wheel() {
-        el("h2", t("Tarot correspondences", "塔罗对照表"));
-        const box = el("div", "");
-        box.style.cssText =
-          "border:1px solid var(--line);border-radius:12px;overflow:auto;margin-bottom:6px;background:#fff;max-height:70vh";
-        const im = document.createElement("img");
+        const panel = el("div", "", "wheel-panel");
+        const make = (tag, cls, text) => {
+          const e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text !== undefined) e.textContent = text;
+          return e;
+        };
+        panel.append(make("h2", "", t("Tarot correspondences", "塔罗对照表")));
+        const box = make("div", "wheel-chart-box");
+        const im = make("img", "wheel-chart-image");
         im.src = WHEEL;
         im.alt = t("Tarot correspondence wheel chart", "塔罗对照轮图");
-        im.style.cssText = "display:block;width:100%;cursor:zoom-in";
+        im.tabIndex = 0;
+        im.setAttribute("role", "button");
+        im.setAttribute("aria-label", t("Zoom tarot correspondence chart", "放大塔罗对应轮图"));
+        im.setAttribute("aria-pressed", "false");
         let zoom = false;
-        im.onclick = () => {
+        const toggleZoom = () => {
           zoom = !zoom;
-          im.style.width = zoom ? "260%" : "100%";
-          im.style.cursor = zoom ? "zoom-out" : "zoom-in";
+          box.classList.toggle("is-zoomed", zoom);
+          im.setAttribute("aria-pressed", String(zoom));
+          im.setAttribute("aria-label", zoom ? t("Shrink tarot correspondence chart", "缩小塔罗对应轮图") : t("Zoom tarot correspondence chart", "放大塔罗对应轮图"));
+          if (!zoom) { box.scrollTop = 0; box.scrollLeft = 0; }
+        };
+        im.onclick = toggleZoom;
+        im.onkeydown = e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleZoom(); }
         };
         box.append(im);
-        el("p", t("Tap the chart to zoom, tap again to shrink.", "点按图表可放大，再点按可缩小。"), "mute");
-        el(
-          "p",
-          t(
-            "Extra links used by many readers. Traditions differ, so treat them as aids, not rules.",
-            "许多占卜者使用的延伸对应。各传统不尽相同，请当作辅助而非规则。",
-          ),
-          "mute",
+        panel.append(box,
+          make("p", "mute wheel-note", t("Tap the chart to zoom, tap again to shrink.", "点按图表可放大，再点按可缩小。")),
+          make("p", "mute wheel-note", t("Extra links used by many readers. Traditions differ, so treat them as aids, not rules.", "许多占卜者使用的延伸对应。各传统不尽相同，请当作辅助而非规则。"))
         );
-        WL.forEach(([ti, l]) => {
-          el("h3", P(ti));
-          l.forEach((x) => el("p", P(x)));
+
+        const elementSection = make("section", "wheel-section");
+        elementSection.append(make("h3", "", t("Four elements & suits", "四元素与牌组")));
+        const elements = make("div", "wheel-element-grid");
+        const colors = { Fire: "#e05e58", Water: "#629deb", Air: "#f1cc69", Earth: "#77b780" };
+        WE.forEach((e, i) => {
+          const card = make("article", "wheel-element-card");
+          const h = make("h3");
+          const dot = make("span", "wheel-element-dot");
+          dot.style.setProperty("--element-color", colors[e.n[0]] || "var(--accent)");
+          dot.setAttribute("aria-hidden", "true");
+          h.append(dot, make("span", "", P(WL[i][0])));
+          card.append(h);
+          const facts = make("dl", "wheel-fact-grid");
+          [
+            [t("Direction", "方位"), Z ? e.d[1] + "方" : e.d[0]],
+            [t("Domain", "领域"), P(e.dom)],
+            [t("Timing", "时间"), P(e.tm)],
+            [t("Colour", "颜色"), P(e.c)],
+            [t("Archangel", "大天使"), P(e.a)],
+            [t("Court rank", "宫廷牌对应"), P(e.k)],
+          ].forEach(([label, value]) => {
+            const f = make("div", "wheel-fact");
+            f.append(make("dt", "", label), make("dd", "", value));
+            facts.append(f);
+          });
+          card.append(facts, make("h4", "wheel-subheading", t("Zodiac signs", "星座")));
+          const signs = make("div", "wheel-sign-grid");
+          e.sg.forEach(x => {
+            const sign = make("div", "wheel-sign");
+            sign.append(make("strong", "", Z ? x[1] : x[0]), make("span", "", Z ? x[3] : x[2]),
+              make("span", "mute", Z ? "第 " + x[4] + " 位 · " + x[6] : "No. " + x[4] + " · " + x[5]));
+            signs.append(sign);
+          });
+          card.append(signs);
+          const traits = make("div", "wheel-traits");
+          [[t("Positive traits on the chart", "图表中的正面特质"), P(e.p)], [t("Shadow side", "阴影面"), P(e.g)]].forEach(([label, value]) => {
+            const group = make("div", "wheel-trait-group");
+            group.append(make("h4", "wheel-subheading", label), make("p", "", value + t(".", "。")));
+            traits.append(group);
+          });
+          card.append(traits);
+          elements.append(card);
         });
+        elementSection.append(elements);
+        panel.append(elementSection);
+
+        const refs = make("section", "wheel-section");
+        refs.append(make("h3", "", t("Other correspondences", "其他对应关系")));
+        const layout = make("div", "wheel-reference-layout");
+        const referenceCard = ([title, rows], wide = false) => {
+          const card = make("article", "wheel-reference-card");
+          card.append(make("h3", "", P(title)));
+          const items = make("ul", "wheel-reference-items" + (wide ? " is-wide" : ""));
+          rows.forEach(text => items.append(make("li", "", P(text))));
+          card.append(items);
+          return card;
+        };
+        // Match the source groups, with related lists beside one another.
+        const groups = WL.slice(4);
+        layout.append(referenceCard(groups[0], true));
+        const numericPair = make("div", "wheel-reference-pair");
+        numericPair.append(referenceCard(groups[1]), referenceCard(groups[2]));
+        layout.append(numericPair);
+        const symbolsPair = make("div", "wheel-reference-pair");
+        symbolsPair.append(referenceCard(groups[3]), referenceCard(groups[4]));
+        layout.append(symbolsPair, referenceCard(groups[5], true));
+        // Any future extra source groups also appear in the reference layout.
+        groups.slice(6).forEach(group => layout.append(referenceCard(group, true)));
+        refs.append(layout);
+        panel.append(refs);
       }
       // ==========================================================================
       // WELCOME SCREEN & START-UP
       // ==========================================================================
       // CHANGE: the version number shown in the footer.
-      const VERSION = "2.0.3";
+      const VERSION = "2.0.5";
 
       const ft = document.createElement("p");
       ft.className = "mute";
